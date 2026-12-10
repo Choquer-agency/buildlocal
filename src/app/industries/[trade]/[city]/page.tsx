@@ -43,7 +43,18 @@ export async function generateMetadata({
 
   if (!industry || !city) return {};
 
-  const title = `${industry.title} ${city.name} ${city.stateCode} | Websites for ${city.name} — BuildLocal`;
+  const shortTitleCities: Record<string, string[]> = {
+    "foundation-repair": [
+      "avondale", "buckeye", "cave-creek", "chandler", "fountain-hills", "gilbert",
+      "glendale", "goodyear", "maricopa", "mesa", "peoria", "phoenix",
+      "queen-creek", "scottsdale", "surprise", "tempe", "tucson",
+    ],
+    hvac: ["avondale", "buckeye", "cave-creek", "chandler", "gilbert", "glendale", "goodyear"],
+  };
+  const useShortTitle = shortTitleCities[industry.slug]?.includes(city.slug);
+  const title = useShortTitle
+    ? `${industry.title} ${city.name} ${city.stateCode} | BuildLocal`
+    : `${industry.title} ${city.name} ${city.stateCode} | Websites for ${city.name} — BuildLocal`;
   const description = `Professional ${industry.title.toLowerCase()} for ${city.name}, ${city.state}. We build high-performance websites that get ${city.name} trades businesses more calls. Buy outright for $3,500 or free with a marketing plan from $300/mo. No contracts.`;
 
   return {
