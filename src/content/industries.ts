@@ -20,6 +20,7 @@ export interface IndustryPageConfig {
   ctaLabel: string;
   color: string;
   icon: string;
+  problemHeading?: string;
 }
 
 /* ─── Industry Page Configs ─── */

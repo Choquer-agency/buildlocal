@@ -601,6 +601,7 @@ export const tradeMap: Record<string, IndustryPageConfig> = {
     slug: "fencing",
     title: "Fencing Website Design",
     eyebrow: "Fencing Websites",
+    problemHeading: "Why fence companies need a professional website.",
     color: "#71CFA3",
     icon: "Fence",
     ctaLabel: "Get Your Website Started",
