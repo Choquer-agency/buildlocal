@@ -20,6 +20,8 @@ export interface IndustryPageConfig {
   ctaLabel: string;
   color: string;
   icon: string;
+  /** Optional override for the "The Problem" section heading */
+  problemHeading?: string;
 }
 
 /* ─── Industry Page Configs ─── */

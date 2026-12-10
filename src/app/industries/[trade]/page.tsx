@@ -84,7 +84,10 @@ export default function IndustryPage({ params }: IndustryPageProps) {
       <ServiceProblem
         painPoints={industry.painPoints(config.locality, config.region, slug)}
         eyebrow="The Problem"
-        heading={`Why ${industry.title.toLowerCase()} businesses need a professional website.`}
+        heading={
+          industry.problemHeading ??
+          `Why ${industry.title.toLowerCase()} businesses need a professional website.`
+        }
       />
       <MobileCta />
       <IndustryWhySEO

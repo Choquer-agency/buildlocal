@@ -1282,6 +1282,7 @@ export const tradeMap: Record<string, IndustryPageConfig> = {
     eyebrow: "Flooring Websites",
     color: "#CFD8DC",
     icon: "Layers",
+    problemHeading: "Why flooring companies need a professional website.",
     ctaLabel: "Get Your Website Started",
 
     metaTitle: (locality, region) =>
