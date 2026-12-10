@@ -499,6 +499,7 @@ export const tradeMap: Record<string, IndustryPageConfig> = {
     slug: "concrete-hardscaping",
     title: "Concrete & Hardscaping Website Design",
     eyebrow: "Concrete & Hardscaping Websites",
+    problemHeading: "Why concrete and hardscaping contractors need a professional website.",
     color: "#FFDF40",
     icon: "Blocks",
     ctaLabel: "Get Your Website Started",

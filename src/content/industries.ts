@@ -8,6 +8,8 @@ export interface IndustryPageConfig {
   slug: string;
   title: string;
   eyebrow: string;
+  /** Optional override for the "The Problem" section heading */
+  problemHeading?: string;
   metaTitle: (locality: string, region: string) => string;
   metaDescription: (locality: string, region: string) => string;
   heroH1: (locality: string, region: string) => string;
