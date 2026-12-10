@@ -208,6 +208,7 @@ export const tradeMap: Record<string, IndustryPageConfig> = {
     slug: "hvac",
     title: "HVAC Website Design",
     eyebrow: "HVAC Websites",
+    problemHeading: "Why HVAC companies need a professional website.",
     color: "#FFD6E0",
     icon: "Thermometer",
     ctaLabel: "Get Your Website Started",
