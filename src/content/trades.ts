@@ -1281,6 +1281,7 @@ export const tradeMap: Record<string, IndustryPageConfig> = {
     slug: "flooring",
     title: "Flooring Website Design",
     eyebrow: "Flooring Websites",
+    problemHeading: "Why flooring companies need a professional website.",
     color: "#CFD8DC",
     icon: "Layers",
     ctaLabel: "Get Your Website Started",
