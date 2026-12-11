@@ -281,6 +281,41 @@ export function About({ region }: AboutProps) {
         </div>
       </div>
 
+      {/* Where we work and what we do */}
+      <div className="section-space-main">
+        <div className="u-container">
+          <div className="max-w-[60ch] mx-auto">
+            <p className="eyebrow text-brand mb-4">Services &amp; Areas</p>
+            <h2 className="font-sans font-medium text-fluid-h2 leading-[1.1] text-dark mb-6">
+              Where we work and what we do
+            </h2>
+            <div className="space-y-4">
+              <p className="font-sans text-fluid-main text-dark opacity-60 leading-relaxed">
+                BuildLocal offers website design, SEO, Google Ads and Facebook &amp;
+                Instagram Ads for trades and small businesses. If you are looking for
+                web design scottsdale, comparing scottsdale website design companies,
+                or weighing up web design mesa options, we build custom websites
+                meant to bring in calls and quote requests.
+              </p>
+              <p className="font-sans text-fluid-main text-dark opacity-60 leading-relaxed">
+                Around Phoenix, local seo phoenix work means making sure nearby
+                customers can find your business when they search for what you do.
+                Our seo work covers page titles, service pages and your Google
+                Business Profile. Our google ads management sends paid traffic to
+                pages built to turn visitors into enquiries, and Facebook &amp;
+                Instagram Ads give you another way to reach people in your area.
+              </p>
+              <p className="font-sans text-fluid-main text-dark opacity-60 leading-relaxed">
+                Want to know what working with us looks like? See{" "}
+                <a href="/how-it-works" className="underline text-dark">how it works</a>, or
+                read answers to common questions in our{" "}
+                <a href="/faq" className="underline text-dark">FAQ</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Values section */}
       <div className="about-values section-space-main">
         <div className="u-container">
