@@ -403,6 +403,7 @@ export const tradeMap: Record<string, IndustryPageConfig> = {
     slug: "electrical",
     title: "Electrical Website Design",
     eyebrow: "Electrician Websites",
+    problemHeading: "Why electrical contractors need a professional website.",
     color: "#F79C42",
     icon: "Zap",
     ctaLabel: "Get Your Website Started",
