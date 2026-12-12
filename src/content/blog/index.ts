@@ -60,12 +60,33 @@ function getWordCount(content: string): number {
   return content.trim().split(/\s+/).length;
 }
 
+function addHeadingIds(htmlStr: string): string {
+  const seen: Record<string, number> = {};
+  return htmlStr.replace(/<h([1-6])>([\s\S]*?)<\/h\1>/g, (_m, level: string, inner: string) => {
+    const text = inner
+      .replace(/<[^>]+>/g, "")
+      .replace(/&#x26;|&amp;/g, "&")
+      .replace(/&#x27;|&#39;/g, "'")
+      .toLowerCase()
+      .replace(/[^a-z0-9_\- ]/g, "")
+      .replace(/ /g, "-");
+    let id = text;
+    if (seen[text] !== undefined) {
+      seen[text] += 1;
+      id = `${text}-${seen[text]}`;
+    } else {
+      seen[text] = 0;
+    }
+    return `<h${level} id="${id}">${inner}</h${level}>`;
+  });
+}
+
 async function parsePost(filePath: string): Promise<BlogPost> {
   const fileContents = fs.readFileSync(filePath, "utf8");
   const { data, content } = matter(fileContents);
 
   const processed = await remark().use(html).process(content);
-  const htmlContent = processed.toString();
+  const htmlContent = addHeadingIds(processed.toString());
 
   const author = authors[data.author as string] || authors.bryce;
 
