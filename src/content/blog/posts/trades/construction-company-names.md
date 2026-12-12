@@ -1,6 +1,7 @@
 ---
 slug: "construction-company-names"
 title: "Construction Company Names: Ideas and How to Choose One That Wins Jobs"
+metaTitle: "Construction Company Names: Ideas and How to Pick One"
 excerpt: "Construction company names by style (local, trade-led, family, modern), names to avoid, and how to check if a name is taken before you letter the truck."
 date: "2026-12-12"
 modifiedDate: "2026-12-12"
