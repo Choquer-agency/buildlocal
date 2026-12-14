@@ -993,6 +993,7 @@ export const tradeMap: Record<string, IndustryPageConfig> = {
     slug: "general-contracting",
     title: "General Contracting Website Design",
     eyebrow: "General Contractor Websites",
+    problemHeading: "Why general contractors need a professional website.",
     color: "#C5CAE9",
     icon: "HardHat",
     ctaLabel: "Get Your Website Started",
