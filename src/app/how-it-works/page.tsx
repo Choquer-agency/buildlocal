@@ -10,7 +10,7 @@ import { Footer } from "@/components/Footer";
 
 export async function generateMetadata(): Promise<Metadata> {
   const config = getStaticDomainConfig();
-  const title = "How It Works | BuildLocal";
+  const title = "How It Works: Custom Websites and Local Marketing for Trades | BuildLocal";
   const description =
     "See exactly how BuildLocal builds your managed website — from picking a plan to going live in under a week. No tech skills needed.";
 
