@@ -6,6 +6,7 @@ import { CtaBanner } from "@/components/CtaBanner";
 import { MobileCta } from "@/components/MobileCta";
 import { Footer } from "@/components/Footer";
 import { FAQContent } from "./FAQContent";
+import { getExpandedFaqs } from "@/content/shared";
 
 export async function generateMetadata(): Promise<Metadata> {
   const config = getStaticDomainConfig();
@@ -43,8 +44,26 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function FAQPage() {
   const config = getStaticDomainConfig();
 
+  // Same data source FAQContent renders, so structured data matches visible text exactly.
+  const faqs = getExpandedFaqs(config.locality, config.region, config.slug);
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  };
+
   return (
     <ClientLayout domain={config.domain} region={config.region}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <Nav brandName={config.brandName} />
       <FAQContent
         locality={config.locality}
