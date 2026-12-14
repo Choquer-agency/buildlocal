@@ -66,7 +66,26 @@ async function parsePost(filePath: string): Promise<BlogPost> {
   const { data, content } = matter(fileContents);
 
   const processed = await remark().use(html).process(content);
-  const htmlContent = processed.toString();
+  const slugCounts: Record<string, number> = {};
+  const htmlContent = processed.toString().replace(
+    /<h([1-6])>([\s\S]*?)<\/h\1>/g,
+    (_m, level: string, inner: string) => {
+      const text = inner
+        .replace(/<[^>]+>/g, "")
+        .replace(/&amp;/g, "&")
+        .replace(/&#x26;/g, "&")
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;|&#x27;/g, "'");
+      const base = text
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}_\- ]/gu, "")
+        .replace(/ /g, "-");
+      const n = slugCounts[base] ?? 0;
+      slugCounts[base] = n + 1;
+      const id = n === 0 ? base : `${base}-${n}`;
+      return `<h${level} id="${id}">${inner}</h${level}>`;
+    }
+  );
 
   const author = authors[data.author as string] || authors.bryce;
 
