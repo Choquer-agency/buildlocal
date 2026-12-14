@@ -21,6 +21,7 @@ export interface BlogPost {
   slug: string;
   title: string;
   excerpt: string;
+  metaTitle?: string;
   htmlContent: string;
   author: AuthorProfile;
   date: string;
@@ -73,6 +74,7 @@ async function parsePost(filePath: string): Promise<BlogPost> {
     slug: data.slug,
     title: data.title,
     excerpt: data.excerpt,
+    metaTitle: data.metaTitle,
     htmlContent,
     author,
     date: data.date,
