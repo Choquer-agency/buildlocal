@@ -111,6 +111,7 @@ export const tradeMap: Record<string, IndustryPageConfig> = {
     slug: "foundation-repair",
     title: "Foundation Repair Website Design",
     eyebrow: "Foundation Repair Websites",
+    problemHeading: "Why foundation repair companies need a professional website.",
     color: "#BCEFFF",
     icon: "Hammer",
     ctaLabel: "Get Your Website Started",
