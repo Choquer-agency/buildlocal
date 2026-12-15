@@ -20,10 +20,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: post.title,
+    title: post.metaTitle || post.title,
     description: post.excerpt,
     openGraph: {
-      title: post.title,
+      title: post.metaTitle || post.title,
       description: post.excerpt,
       url: `https://${config.domain}/blog/${post.slug}`,
       siteName: config.brandName,
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
+      title: post.metaTitle || post.title,
       description: post.excerpt,
     },
     alternates: {
