@@ -29,6 +29,7 @@ export interface BlogPost {
   category: string;
   tags: string[];
   featuredImage?: string;
+  metaTitle?: string;
   readingTime: number;
   wordCount: number;
 }
@@ -65,7 +66,24 @@ async function parsePost(filePath: string): Promise<BlogPost> {
   const { data, content } = matter(fileContents);
 
   const processed = await remark().use(html).process(content);
-  const htmlContent = processed.toString();
+  const seen: Record<string, number> = {};
+  const htmlContent = processed.toString().replace(
+    /<h([23])>([\s\S]*?)<\/h\1>/g,
+    (_m, level: string, inner: string) => {
+      const text = inner
+        .replace(/<[^>]+>/g, "")
+        .replace(/&amp;/g, "&")
+        .replace(/&#39;|&quot;/g, "");
+      const base = text
+        .toLowerCase()
+        .replace(/[^a-z0-9_\- ]/g, "")
+        .replace(/ /g, "-");
+      const n = seen[base] ?? 0;
+      seen[base] = n + 1;
+      const id = n === 0 ? base : `${base}-${n}`;
+      return `<h${level} id="${id}">${inner}</h${level}>`;
+    }
+  );
 
   const author = authors[data.author as string] || authors.bryce;
 
@@ -81,6 +99,7 @@ async function parsePost(filePath: string): Promise<BlogPost> {
     category: data.category || "small-business",
     tags: data.tags || [],
     featuredImage: data.featuredImage,
+    metaTitle: data.metaTitle,
     readingTime: getReadingTime(content),
     wordCount: getWordCount(content),
   };
