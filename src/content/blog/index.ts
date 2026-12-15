@@ -60,12 +60,42 @@ function getWordCount(content: string): number {
   return content.trim().split(/\s+/).length;
 }
 
+function headingSlug(text: string): string {
+  const plain = text
+    .replace(/<[^>]*>/g, "")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;|&#39;/g, "'")
+    .toLowerCase();
+  let out = "";
+  for (const ch of plain) {
+    const isDigit = ch >= "0" && ch <= "9";
+    if (isDigit || ch === "-" || ch === "_" || ch === " " || ch.toLowerCase() !== ch.toUpperCase()) {
+      out += ch === " " ? "-" : ch;
+    }
+  }
+  return out;
+}
+
+function addHeadingIds(htmlIn: string): string {
+  const seen: Record<string, number> = {};
+  return htmlIn.replace(/<h([1-6])>([\s\S]*?)<\/h\1>/g, (_m, level: string, inner: string) => {
+    const base = headingSlug(inner);
+    const count = seen[base] || 0;
+    seen[base] = count + 1;
+    const id = count === 0 ? base : `${base}-${count}`;
+    return `<h${level} id="${id}">${inner}</h${level}>`;
+  });
+}
+
 async function parsePost(filePath: string): Promise<BlogPost> {
   const fileContents = fs.readFileSync(filePath, "utf8");
   const { data, content } = matter(fileContents);
 
   const processed = await remark().use(html).process(content);
-  const htmlContent = processed.toString();
+  const htmlContent = addHeadingIds(processed.toString());
 
   const author = authors[data.author as string] || authors.bryce;
 
