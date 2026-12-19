@@ -29,6 +29,8 @@ export interface BlogPost {
   category: string;
   tags: string[];
   featuredImage?: string;
+  metaTitle?: string;
+  metaDescription?: string;
   readingTime: number;
   wordCount: number;
 }
@@ -60,12 +62,40 @@ function getWordCount(content: string): number {
   return content.trim().split(/\s+/).length;
 }
 
+function addHeadingIds(htmlIn: string): string {
+  const seen: Record<string, number> = {};
+  return htmlIn.replace(/<h([1-6])>([\s\S]*?)<\/h\1>/g, (_m: string, level: string, inner: string) => {
+    const text = inner
+      .replace(/<[^>]+>/g, "")
+      .replace(/&quot;/g, '"')
+      .replace(/&#x27;|&#39;/g, "'")
+      .replace(/&amp;/g, "&")
+      .toLowerCase();
+    let base = "";
+    for (let i = 0; i < text.length; i++) {
+      const ch = text.charAt(i);
+      const isDigit = ch >= "0" && ch <= "9";
+      if (isDigit || ch === "-" || ch === "_" || ch === " " || ch.toLowerCase() !== ch.toUpperCase()) {
+        base += ch === " " ? "-" : ch;
+      }
+    }
+    let id = base;
+    if (seen[base] !== undefined) {
+      seen[base] += 1;
+      id = base + "-" + seen[base];
+    } else {
+      seen[base] = 0;
+    }
+    return "<h" + level + ' id="' + id + '">' + inner + "</h" + level + ">";
+  });
+}
+
 async function parsePost(filePath: string): Promise<BlogPost> {
   const fileContents = fs.readFileSync(filePath, "utf8");
   const { data, content } = matter(fileContents);
 
   const processed = await remark().use(html).process(content);
-  const htmlContent = processed.toString();
+  const htmlContent = addHeadingIds(processed.toString());
 
   const author = authors[data.author as string] || authors.bryce;
 
@@ -81,6 +111,8 @@ async function parsePost(filePath: string): Promise<BlogPost> {
     category: data.category || "small-business",
     tags: data.tags || [],
     featuredImage: data.featuredImage,
+    metaTitle: data.metaTitle,
+    metaDescription: data.metaDescription,
     readingTime: getReadingTime(content),
     wordCount: getWordCount(content),
   };
