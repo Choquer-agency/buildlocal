@@ -29,6 +29,9 @@ export interface BlogPost {
   category: string;
   tags: string[];
   featuredImage?: string;
+  metaTitle?: string;
+  metaDescription?: string;
+  lastChecked?: string;
   readingTime: number;
   wordCount: number;
 }
@@ -60,12 +63,34 @@ function getWordCount(content: string): number {
   return content.trim().split(/\s+/).length;
 }
 
+function addHeadingIds(htmlStr: string): string {
+  const counts: Record<string, number> = {};
+  return htmlStr.replace(/<h([1-6])>([\s\S]*?)<\/h\1>/g, (_m: string, level: string, inner: string) => {
+    const text = inner.replace(/<[^>]+>/g, "").toLowerCase();
+    let slug = "";
+    for (let i = 0; i < text.length; i++) {
+      const ch = text.charAt(i);
+      if (ch === " ") slug += "-";
+      else if ((ch >= "0" && ch <= "9") || ch === "-" || ch === "_") slug += ch;
+      else if (ch.toLowerCase() !== ch.toUpperCase()) slug += ch;
+    }
+    let id = slug;
+    if (counts[slug] !== undefined) {
+      counts[slug] += 1;
+      id = slug + "-" + counts[slug];
+    } else {
+      counts[slug] = 0;
+    }
+    return "<h" + level + ' id="' + id + '">' + inner + "</h" + level + ">";
+  });
+}
+
 async function parsePost(filePath: string): Promise<BlogPost> {
   const fileContents = fs.readFileSync(filePath, "utf8");
   const { data, content } = matter(fileContents);
 
   const processed = await remark().use(html).process(content);
-  const htmlContent = processed.toString();
+  const htmlContent = addHeadingIds(processed.toString());
 
   const author = authors[data.author as string] || authors.bryce;
 
@@ -81,6 +106,9 @@ async function parsePost(filePath: string): Promise<BlogPost> {
     category: data.category || "small-business",
     tags: data.tags || [],
     featuredImage: data.featuredImage,
+    metaTitle: data.metaTitle,
+    metaDescription: data.metaDescription,
+    lastChecked: data.lastChecked,
     readingTime: getReadingTime(content),
     wordCount: getWordCount(content),
   };
