@@ -20,6 +20,7 @@ export interface AuthorProfile {
 export interface BlogPost {
   slug: string;
   title: string;
+  metaTitle?: string;
   excerpt: string;
   htmlContent: string;
   author: AuthorProfile;
@@ -60,18 +61,58 @@ function getWordCount(content: string): number {
   return content.trim().split(/\s+/).length;
 }
 
+function decodeEntities(s: string): string {
+  return s
+    .replace(/&#39;|&#x27;|&apos;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+}
+
+function slugifyHeading(text: string): string {
+  const lower = text.toLowerCase();
+  let out = "";
+  for (let i = 0; i < lower.length; i++) {
+    const ch = lower.charAt(i);
+    const isDigit = ch >= "0" && ch <= "9";
+    if (isDigit || ch === "-" || ch === "_" || ch === " " || ch.toLowerCase() !== ch.toUpperCase()) {
+      out += ch === " " ? "-" : ch;
+    }
+  }
+  return out;
+}
+
+function addHeadingIds(htmlIn: string): string {
+  const seen: Record<string, number> = {};
+  return htmlIn.replace(/<h([1-6])([^>]*)>([\s\S]*?)<\/h\1>/g, (m, level, attrs, inner) => {
+    if (/\sid=/.test(attrs)) return m;
+    const text = decodeEntities(String(inner).replace(/<[^>]*>/g, ""));
+    const base = slugifyHeading(text);
+    let id = base;
+    if (seen[base] !== undefined) {
+      seen[base] += 1;
+      id = base + "-" + seen[base];
+    } else {
+      seen[base] = 0;
+    }
+    return "<h" + level + attrs + ' id="' + id + '">' + inner + "</h" + level + ">";
+  });
+}
+
 async function parsePost(filePath: string): Promise<BlogPost> {
   const fileContents = fs.readFileSync(filePath, "utf8");
   const { data, content } = matter(fileContents);
 
   const processed = await remark().use(html).process(content);
-  const htmlContent = processed.toString();
+  const htmlContent = addHeadingIds(processed.toString());
 
   const author = authors[data.author as string] || authors.bryce;
 
   return {
     slug: data.slug,
     title: data.title,
+    metaTitle: data.metaTitle,
     excerpt: data.excerpt,
     htmlContent,
     author,
