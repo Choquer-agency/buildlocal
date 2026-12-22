@@ -62,12 +62,52 @@ function getWordCount(content: string): number {
   return content.trim().split(/\s+/).length;
 }
 
+function slugifyHeading(text: string): string {
+  const plain = text
+    .replace(/<[^>]*>/g, "")
+    .replace(/&quot;|&#x22;|&#34;/g, '"')
+    .replace(/&#x27;|&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&")
+    .toLowerCase();
+  let out = "";
+  for (let i = 0; i < plain.length; i++) {
+    const ch = plain.charAt(i);
+    if (
+      (ch >= "0" && ch <= "9") ||
+      ch === "-" ||
+      ch === "_" ||
+      ch === " " ||
+      ch.toLowerCase() !== ch.toUpperCase()
+    ) {
+      out += ch === " " ? "-" : ch;
+    }
+  }
+  return out;
+}
+
+function addHeadingIds(htmlIn: string): string {
+  const seen: Record<string, number> = {};
+  return htmlIn.replace(/<h([1-6])>([\s\S]*?)<\/h\1>/g, (_m, level: string, inner: string) => {
+    const base = slugifyHeading(inner);
+    let id = base;
+    if (Object.prototype.hasOwnProperty.call(seen, base)) {
+      seen[base] += 1;
+      id = base + "-" + seen[base];
+    } else {
+      seen[base] = 0;
+    }
+    return "<h" + level + ' id="' + id + '">' + inner + "</h" + level + ">";
+  });
+}
+
 async function parsePost(filePath: string): Promise<BlogPost> {
   const fileContents = fs.readFileSync(filePath, "utf8");
   const { data, content } = matter(fileContents);
 
   const processed = await remark().use(html).process(content);
-  const htmlContent = processed.toString();
+  const htmlContent = addHeadingIds(processed.toString());
 
   const author = authors[data.author as string] || authors.bryce;
 
