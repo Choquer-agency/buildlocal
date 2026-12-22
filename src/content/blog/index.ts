@@ -29,6 +29,8 @@ export interface BlogPost {
   category: string;
   tags: string[];
   featuredImage?: string;
+  metaTitle?: string;
+  metaDescription?: string;
   readingTime: number;
   wordCount: number;
 }
@@ -81,6 +83,8 @@ async function parsePost(filePath: string): Promise<BlogPost> {
     category: data.category || "small-business",
     tags: data.tags || [],
     featuredImage: data.featuredImage,
+    metaTitle: data.metaTitle,
+    metaDescription: data.metaDescription,
     readingTime: getReadingTime(content),
     wordCount: getWordCount(content),
   };
