@@ -41,7 +41,7 @@ Display, video and social ads can still earn a place later. But when the job is 
 
 ### Set the service area before anything else
 
-Location targeting decides who can see your ads, so set it before you write a single ad. Google's location targeting options let a campaign target whole countries, areas within a country such as regions, cities or postal codes (depending on the country), or a radius around a location. Google does not allow a radius under 1 km. A very small radius or area may mean your ads show only now and then, or not at all.
+Location targeting decides who can see your ads, so set it before you write a single ad. Google's [location targeting options](https://support.google.com/google-ads/answer/1722043) let a campaign target whole countries, areas within a country such as regions, cities or postal codes (depending on the country), or a radius around a location. Google does not allow a radius under 1 km. A very small radius or area may mean your ads show only now and then, or not at all.
 
 Google also says its location targeting relies on signals such as user settings, devices and behaviour, and is not 100% accurate. The bigger trap is the default setting, "Presence or Interest", which can reach people who are only interested in your area. Google suggests "Presence" when you only want people who are actually in your locations. For a plumber who has to drive to every job, that is usually the right choice.
 
@@ -95,7 +95,7 @@ One budgeting detail catches owners out. When ad schedules are used, Google pace
 
 ### Call-only ads are being retired: use call assets
 
-If an older guide told you to build call-only ads, that advice is out of date. Google Ads Help says new call ads cannot be created since February 2026, and existing call ads no longer receive impressions from February 2027.
+If an older guide told you to build call-only ads, that advice is out of date. [Google Ads Help says new call ads cannot be created since February 2026](https://support.google.com/google-ads/answer/6341403), and existing call ads no longer receive impressions from February 2027.
 
 Google's replacement is to add your phone number to responsive search ads as a call asset. The searcher sees your ad with a call button and can tap it straight from the results. If you still run old call ads, move the number into call assets before February 2027.
 
@@ -167,7 +167,7 @@ Running Google Ads around the clock only makes sense if someone answers the phon
 
 ### Can I still create call-only ads in Google Ads?
 
-Call-only ads are being retired, so the answer is no. According to Google Ads Help, new call ads cannot be created since February 2026, and existing call ads no longer get impressions from February 2027. Add your phone number to responsive search ads as a call asset instead.
+Call-only ads are being retired, so the answer is no. [According to Google Ads Help](https://support.google.com/google-ads/answer/6341403), new call ads cannot be created since February 2026, and existing call ads no longer get impressions from February 2027. Add your phone number to responsive search ads as a call asset instead.
 
 ### How much should a plumber spend on Google Ads?
 
