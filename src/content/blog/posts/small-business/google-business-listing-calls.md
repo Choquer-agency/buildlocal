@@ -74,7 +74,7 @@ Run any call against this list. One match is reason enough to hang up.
 - **They want payment by wire transfer, gift card, cryptocurrency or a payment app.** The FTC is blunt: "Anyone who insists that you can only pay that way is a scammer."
 - **Caller ID says Google, or shows a local number.** Per the FTC, "Scammers can make any name or number show up on your caller ID. That's called spoofing."
 
-Ad accounts get targeted too. Google's Google Ads Impersonation Scam help page describes "an unsolicited phone call or email from someone claiming to be from Google Ads" about "a change in billing", followed by an email asking you to change the bank details for payments. Google's advice is to log in to your own Ads account and check the invoice under Billing & payments, then Transactions.
+Ad accounts get targeted too. Google's [Google Ads Impersonation Scam page](https://support.google.com/faqs/answer/10122969) describes "an unsolicited phone call or email from someone claiming to be from Google Ads" about "a change in billing", followed by an email asking you to change the bank details for payments. Google's advice is to log in to your own Ads account and check the invoice under Billing & payments, then Transactions.
 
 ## What to do: hang up, check your listing yourself, report the call
 
@@ -109,7 +109,7 @@ Before you pay any marketing provider, ask straight questions. Is there a contra
 
 ## Keeping your listing safe: who should have access
 
-Google explains access roles in its help guide to Business Profile owners and managers. Knowing the difference keeps your listing under your control.
+Google explains access roles in its [guide to Business Profile owners and managers](https://support.google.com/business/answer/3403100). Knowing the difference keeps your listing under your control.
 
 ### Owners vs managers
 
