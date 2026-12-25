@@ -20,7 +20,7 @@ A website for an electrician has two jobs. It gets a homeowner with a dead circu
 
 This guide is the spec, page by page. It covers what visitors need to see first, which service pages to build, how to show your licence, how to handle emergency calls, and what to photograph on the job. Use it whether you are starting from nothing or fixing a site that gets visits but no calls.
 
-*Published December 21, 2026. Last checked December 21, 2026.*
+*Published December 2026. Last checked December 2026.*
 
 **Table of contents**
 
