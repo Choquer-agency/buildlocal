@@ -20,6 +20,7 @@ export interface AuthorProfile {
 export interface BlogPost {
   slug: string;
   title: string;
+  metaTitle?: string;
   excerpt: string;
   htmlContent: string;
   author: AuthorProfile;
@@ -60,18 +61,57 @@ function getWordCount(content: string): number {
   return content.trim().split(/\s+/).length;
 }
 
+function slugifyHeading(text: string): string {
+  const lower = text.toLowerCase();
+  let out = "";
+  for (let i = 0; i < lower.length; i++) {
+    const ch = lower.charAt(i);
+    const isDigit = ch >= "0" && ch <= "9";
+    if (isDigit || ch === "-" || ch === "_") {
+      out += ch;
+    } else if (ch === " ") {
+      out += "-";
+    } else if (ch.toLowerCase() !== ch.toUpperCase()) {
+      out += ch;
+    }
+  }
+  return out;
+}
+
+function addHeadingIds(htmlIn: string): string {
+  const seen: Record<string, number> = {};
+  return htmlIn.replace(/<h([1-6])>([\s\S]*?)<\/h\1>/g, (_m, level: string, inner: string) => {
+    const text = inner
+      .replace(/<[^>]*>/g, "")
+      .replace(/&amp;/g, "&")
+      .replace(/&#x26;/g, "&")
+      .replace(/&#39;/g, "'")
+      .replace(/&quot;/g, '"');
+    const base = slugifyHeading(text);
+    let id = base;
+    if (seen[base] !== undefined) {
+      seen[base] += 1;
+      id = `${base}-${seen[base]}`;
+    } else {
+      seen[base] = 0;
+    }
+    return `<h${level} id="${id}">${inner}</h${level}>`;
+  });
+}
+
 async function parsePost(filePath: string): Promise<BlogPost> {
   const fileContents = fs.readFileSync(filePath, "utf8");
   const { data, content } = matter(fileContents);
 
   const processed = await remark().use(html).process(content);
-  const htmlContent = processed.toString();
+  const htmlContent = addHeadingIds(processed.toString());
 
   const author = authors[data.author as string] || authors.bryce;
 
   return {
     slug: data.slug,
     title: data.title,
+    metaTitle: data.metaTitle,
     excerpt: data.excerpt,
     htmlContent,
     author,
